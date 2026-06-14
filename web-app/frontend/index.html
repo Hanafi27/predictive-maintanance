@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prediksi Maintenance Mesin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="min-h-screen overflow-x-hidden bg-[#dfe4ea] font-sans text-slate-900">
+  <div class="app-shell">
+    <aside class="side-rail">
+      <div class="brand-mark">PM</div>
+      <nav class="rail-nav" aria-label="Manufacturing navigation">
+        <a class="active" href="index.html">PREDIKSI</a>
+        <a href="dashboard.html">DASHBOARD</a>
+      </nav>
+      <div class="rail-footer">
+        <span>SHIFT</span>
+        <strong>A</strong>
+      </div>
+    </aside>
+
+    <section class="workspace">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">MACHINE PREDICTION PANEL</p>
+          <h1>Prediksi Status Maintenance Mesin</h1>
+        </div>
+        <div class="topbar-status">
+          <div>
+            <span>PLANT</span>
+            <strong>Factory Line 01</strong>
+          </div>
+          <div>
+            <span>API</span>
+            <strong>Node + Flask KNN</strong>
+          </div>
+          <div class="signal-ready">
+            <span>STATUS</span>
+            <strong>ONLINE</strong>
+          </div>
+        </div>
+      </header>
+
+      <main class="dashboard-grid page-view active">
+        <form id="predictionForm" class="panel input-panel">
+          <div class="panel-header">
+            <div>
+              <p>Machine Parameters</p>
+              <h2>Input Data Operasi</h2>
+            </div>
+            <span class="panel-code">MCH-A12</span>
+          </div>
+
+          <div class="input-stack">
+            <label class="field-card">
+              <span>Rotational speed</span>
+              <div class="input-row">
+                <input type="number" name="Rotational speed [rpm]" value="1500" min="0" step="1" required />
+                <small>rpm</small>
+              </div>
+            </label>
+            <label class="field-card">
+              <span>Torque</span>
+              <div class="input-row">
+                <input type="number" name="Torque [Nm]" value="40" min="0" step="0.1" required />
+                <small>Nm</small>
+              </div>
+            </label>
+            <label class="field-card">
+              <span>Air temperature</span>
+              <div class="input-row">
+                <input type="number" name="Air temperature [K]" value="300" min="0" step="0.1" required />
+                <small>K</small>
+              </div>
+            </label>
+            <label class="field-card">
+              <span>Process temperature</span>
+              <div class="input-row">
+                <input type="number" name="Process temperature [K]" value="310" min="0" step="0.1" required />
+                <small>K</small>
+              </div>
+            </label>
+            <label class="field-card">
+              <span>Tool wear</span>
+              <div class="input-row">
+                <input type="number" name="Tool wear [min]" value="100" min="0" step="1" required />
+                <small>min</small>
+              </div>
+            </label>
+          </div>
+
+          <button id="predictButton" type="submit" class="industrial-button">
+            <span id="buttonText">Run Prediction</span>
+            <span id="buttonSpinner" class="hidden h-4 w-4 animate-spin rounded-full border-2 border-white/40 border-t-white"></span>
+          </button>
+        </form>
+
+        <section class="main-monitor">
+          <article id="resultCard" class="panel result-state idle">
+            <div class="panel-header">
+              <div>
+                <p>Prediction Output</p>
+                <h2>Status Kesehatan Mesin</h2>
+              </div>
+              <div id="statusBadge" class="status-badge idle">WAITING</div>
+            </div>
+
+            <div class="status-readout">
+              <div>
+                <span>Current Condition</span>
+                <strong id="statusText">Standby</strong>
+              </div>
+              <div>
+                <span>Maintenance Probability</span>
+                <strong id="probabilityText">0%</strong>
+              </div>
+            </div>
+
+            <p id="statusDescription" class="diagnostic-copy">
+              Sistem menunggu input parameter mesin. Jalankan prediksi untuk melihat rekomendasi maintenance.
+            </p>
+
+            <div class="probability-block">
+              <div class="scale-labels">
+                <span>0</span>
+                <span>40</span>
+                <span>70</span>
+                <span>100</span>
+              </div>
+              <div class="progress-track">
+                <div id="probabilityBar" class="progress-fill safe" style="width: 0%"></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="panel chart-panel">
+            <div class="panel-header">
+              <div>
+                <p>Live Prediction Graph</p>
+                <h2>Trend Probabilitas Maintenance</h2>
+              </div>
+              <span class="panel-code">REAL-TIME</span>
+            </div>
+            <div class="chart-shell">
+              <canvas id="predictionChart" aria-label="Grafik trend probabilitas maintenance" role="img"></canvas>
+            </div>
+          </article>
+        </section>
+
+        <section class="kpi-grid">
+          <div class="metric-card">
+            <p>Risk Level</p>
+            <strong id="riskLevel">-</strong>
+          </div>
+          <div class="metric-card">
+            <p>Recommended Action</p>
+            <strong id="actionText">Standby</strong>
+          </div>
+          <div class="metric-card">
+            <p>Last Probability</p>
+            <strong id="lastProbability">0%</strong>
+          </div>
+          <div class="metric-card">
+            <p>Prediction Count</p>
+            <strong id="predictionCount">0</strong>
+          </div>
+        </section>
+      </main>
+    </section>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.2/anime.min.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+.venv/
+venv/
+__pycache__/
+*.pyc
+.env
+
+node_modules/
+web-app/backend/node_modules/
+npm-debug.log*
+
+.DS_Store
+Thumbs.db
+

@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Predictive Maintenance Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="min-h-screen overflow-x-hidden bg-[#dfe4ea] font-sans text-slate-900">
+  <div class="app-shell dashboard-shell">
+    <aside class="side-rail dashboard-rail">
+      <div class="brand-block">
+        <div class="brand-mark">PM</div>
+        <div>
+          <strong>PdM Center</strong>
+          <span>Manufacturing</span>
+        </div>
+      </div>
+
+      <div class="rail-system-card">
+        <span>Plant</span>
+        <strong>Factory Line 01</strong>
+        <small>Shift A • Live Monitoring</small>
+      </div>
+
+      <nav class="dashboard-nav single-dashboard-nav" aria-label="Dashboard navigation">
+        <button class="active" type="button">Dashboard Utama</button>
+      </nav>
+
+      <a class="prediction-link" href="index.html">Buka Panel Prediksi</a>
+    </aside>
+
+    <section class="workspace">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">PREDICTIVE MAINTENANCE COMMAND CENTER</p>
+          <h1>Dashboard Utama</h1>
+          <span class="topbar-subtitle">Ringkasan kesehatan pabrik, alert, dampak downtime, dan report prediksi dalam satu halaman.</span>
+        </div>
+        <div class="topbar-status">
+          <div>
+            <span>PLANT HEALTH</span>
+            <strong id="topPlantHealth">100%</strong>
+          </div>
+          <div>
+            <span>ACTIVE ALERT</span>
+            <strong id="topActiveAlert">0</strong>
+          </div>
+          <div class="signal-ready">
+            <span>MODEL</span>
+            <strong>KNN ONLINE</strong>
+          </div>
+        </div>
+      </header>
+
+      <main class="pdm-content single-dashboard">
+        <section class="executive-grid">
+          <article class="panel health-gauge-card executive-health">
+            <div class="gauge-ring" id="healthGauge" style="--value: 100">
+              <div>
+                <span>Plant Health</span>
+                <strong id="healthScore">100%</strong>
+              </div>
+            </div>
+            <p id="healthNote">Belum ada prediksi tersimpan. Jalankan prediksi untuk memperbarui dashboard.</p>
+          </article>
+
+          <article class="panel executive-metric">
+            <span>Total Downtime Diselamatkan</span>
+            <strong id="savedDowntime">0 jam</strong>
+            <p>Estimasi jam produksi yang berhasil dilindungi dari deteksi dini.</p>
+          </article>
+
+          <article class="panel executive-metric">
+            <span>Estimasi Saving</span>
+            <strong id="financialSaving">Rp0</strong>
+            <p>Simulasi nilai finansial dari downtime yang dapat dicegah.</p>
+          </article>
+        </section>
+
+        <section class="dashboard-main-grid">
+          <article class="panel alert-center">
+            <div class="panel-header">
+              <div>
+                <p>Alert & Notification Center</p>
+                <h2>Peringatan Kritis Terbaru</h2>
+              </div>
+              <span id="alertBadge" class="panel-code">NO ALERT</span>
+            </div>
+            <div id="alertList" class="alert-list">
+              <div class="alert-item normal">Tidak ada alert kritis. Sistem berada dalam kondisi monitoring normal.</div>
+            </div>
+          </article>
+
+          <article class="panel mini-chart-card">
+            <div class="panel-header">
+              <div>
+                <p>Anomaly & Risk Distribution</p>
+                <h2>Distribusi Risiko Mesin</h2>
+              </div>
+              <span id="riskDistributionText" class="panel-code">Normal</span>
+            </div>
+            <div class="risk-bars">
+              <div><span>Normal</span><div><i id="normalBar" style="width: 100%"></i></div></div>
+              <div><span>Warning</span><div><i id="warningBar" style="width: 0%"></i></div></div>
+              <div><span>Critical</span><div><i id="criticalBar" style="width: 0%"></i></div></div>
+            </div>
+          </article>
+        </section>
+
+        <section class="dashboard-main-grid">
+          <article class="panel">
+            <div class="panel-header">
+              <div>
+                <p>Plant Map</p>
+                <h2>Digital Twin Ringkas</h2>
+              </div>
+              <span class="panel-code">LIVE MAP</span>
+            </div>
+            <div class="plant-map">
+              <button class="machine-node stable" type="button">CNC-01</button>
+              <button id="primaryMachineNode" class="machine-node stable" type="button">MCH-A12</button>
+              <button class="machine-node idle" type="button">QC-03</button>
+              <button class="machine-node stable" type="button">PKG-07</button>
+            </div>
+          </article>
+
+          <article class="panel report-content">
+            <div class="panel-header">
+              <div>
+                <p>Prediction Event Log</p>
+                <h2>Riwayat Prediksi Terakhir</h2>
+              </div>
+              <span class="panel-code">SESSION LOG</span>
+            </div>
+            <div class="report-table">
+              <div class="report-row header">
+                <span>Time</span>
+                <span>Status</span>
+                <span>Probability</span>
+                <span>Action</span>
+              </div>
+              <div id="predictionLog" class="report-log">
+                <div class="report-row empty">
+                  <span>-</span>
+                  <span>No prediction yet</span>
+                  <span>0%</span>
+                  <span>Standby</span>
+                </div>
+              </div>
+            </div>
+          </article>
+        </section>
+      </main>
+    </section>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.2/anime.min.js"></script>
+  <script src="dashboard.js"></script>
+</body>
+</html>
